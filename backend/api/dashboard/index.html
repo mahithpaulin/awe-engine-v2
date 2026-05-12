@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWE Engine v2 — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app-container">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <h1 class="sidebar-title">AWE Engine</h1>
+        <p class="sidebar-subtitle">v2 Mission Control</p>
+      </div>
+
+      <div class="sidebar-status">
+        <div class="status-dot" id="connectionStatus"></div>
+        <span id="connectionText">Connecting...</span>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-section-title">Current Status</h3>
+        <div class="status-item">
+          <span class="status-label">Active Chunks</span>
+          <span class="status-value" id="activeChunksDisplay">—</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Players Online</span>
+          <span class="status-value" id="playersOnlineDisplay">—</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">AI Mode</span>
+          <span class="status-value" id="aiModeDisplay">—</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Uptime</span>
+          <span class="status-value" id="uptimeDisplay">—</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-section-title">Biome Filter</h3>
+        <div class="biome-legend" id="biomeLegend">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-section-title">Quick Actions</h3>
+        <button id="generateChunkBtn" class="btn btn-primary">Generate Chunk</button>
+        <button id="clearFiltersBtn" class="btn btn-secondary">Clear Filters</button>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-section-title">Server Info</h3>
+        <div class="info-item">
+          <span class="info-label">Backend URL:</span>
+          <span class="info-value" id="backendUrl">—</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Player ID:</span>
+          <span class="info-value mono" id="playerId">—</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent" class="main-content">
+      <!-- CANVAS SECTION -->
+      <section id="canvasSection" class="canvas-section">
+        <div class="canvas-header">
+          <h2 class="canvas-title">World Map</h2>
+          <div class="canvas-controls">
+            <span class="zoom-info" id="zoomInfo">Zoom: 1.0x</span>
+            <span class="coords-info" id="coordsInfo">0, 0</span>
+          </div>
+        </div>
+        <div class="canvas-container">
+          <canvas id="worldCanvas"></canvas>
+          <div id="scanlineOverlay" class="scanline-overlay"></div>
+        </div>
+      </section>
+
+      <!-- PANELS SECTION -->
+      <section id="panelsSection" class="panels-section">
+        <!-- Metrics Panel -->
+        <div class="panel metrics-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Metrics</h3>
+          </div>
+          <div class="panel-body">
+            <div class="metric-grid">
+              <div class="metric-card">
+                <div class="metric-label">Generated</div>
+                <div class="metric-value" id="totalGenerated">0</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Cache Hits</div>
+                <div class="metric-value" id="cacheHits">0</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Avg Gen Time</div>
+                <div class="metric-value" id="avgGenTime">—</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">AI Calls</div>
+                <div class="metric-value" id="aiCalls">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Players Panel -->
+        <div class="panel players-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Players</h3>
+          </div>
+          <div class="panel-body">
+            <div class="players-list" id="playersList">
+              <div class="empty-state">No players connected</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Log Panel -->
+        <div class="panel log-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Activity Log</h3>
+          </div>
+          <div class="panel-body">
+            <div class="event-log" id="eventLog">
+              <div class="event-entry log-entry-init">Dashboard initialized</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Context Menu -->
+  <div id="contextMenu" class="context-menu" style="display: none;">
+    <div class="context-menu-item" id="generateChunkMenu">⚡ Generate Chunk</div>
+    <div class="context-menu-item" id="inspectBlueprintMenu">🔍 Inspect Blueprint</div>
+    <div class="context-menu-item" id="copyCoordMenu">📋 Copy Coords</div>
+    <div class="context-menu-divider"></div>
+    <div class="context-menu-item context-menu-close">✕ Close</div>
+  </div>
+
+  <!-- Blueprint Inspector Modal -->
+  <div id="blueprintModal" class="modal" style="display: none;">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="blueprintTitle">Blueprint Inspector</h2>
+        <button id="blueprintCloseBtn" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <pre id="blueprintContent"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

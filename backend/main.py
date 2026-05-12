@@ -5,10 +5,12 @@ import os
 import time
 import uuid
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from awe.config import config
 from awe.ai_designer import AIDesigner
@@ -158,6 +160,15 @@ async def global_exception_handler(request: Request, exc: Exception):
 
 # Include routes
 app.include_router(router)
+
+
+# Mount static dashboard files
+dashboard_path = Path(__file__).parent / "api" / "dashboard"
+if dashboard_path.exists():
+    app.mount("/dashboard", StaticFiles(directory=dashboard_path, html=True), name="dashboard")
+    logger.info(f"Dashboard mounted at /dashboard from {dashboard_path}")
+else:
+    logger.warning(f"Dashboard directory not found: {dashboard_path}")
 
 
 # Health check
