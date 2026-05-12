@@ -1,0 +1,17 @@
+# Railway deployment configuration
+# Deploy the backend to Railway with this config
+
+[env]
+PYTHONUNBUFFERED = "1"
+
+[build]
+builder = "dockerfile"
+
+[deploy]
+startCommand = "python -m uvicorn main:app --host 0.0.0.0 --port $PORT"
+restartPolicyType = "always"
+restartPolicyMaxRetries = 5
+
+[[services]]
+name = "awe-engine-backend"
+healthcheckPath = "/health"
