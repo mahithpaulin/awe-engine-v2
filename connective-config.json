@@ -1,0 +1,1 @@
+{"network": {"agent_runtime": "http://agent-runtime:8001", "terminal_assistant": "http://terminal-assistant:3000", "myapp": "http://myapp:5000"}}

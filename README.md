@@ -1,3 +1,4 @@
+# Connective System Integrated
 # AWE Engine v2 — Adaptive World Engine
 
 A production-grade, full-stack system for generating procedural multiplayer game worlds on demand using AI.
@@ -326,3 +327,6 @@ Contributions welcome! Please follow existing code patterns:
 - Type hints everywhere
 - Comprehensive error handling
 - No external side effects in state mutations
+
+## Connective System
+This repository is part of an interconnective network. It generates procedural worlds and consumes agent instructions from agent-runtime-platform.
