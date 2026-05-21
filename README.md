@@ -1,4 +1,4 @@
-# AWE Engine v2 — Adaptive World Engine
+ # AWE Engine v2 — Adaptive World Engine
 
 A production-grade, full-stack system for generating procedural multiplayer game worlds on demand using AI.
 
